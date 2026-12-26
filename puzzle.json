@@ -1,0 +1,118 @@
+{
+  "width": 14,
+  "height": 14,
+  "entries": [
+    {
+      "number": 1,
+      "direction": "down",
+      "row": 0,
+      "col": 8,
+      "answer": "CABERNET",
+      "clue": "Bold red: ___ Sauvignon"
+    },
+    {
+      "number": 2,
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "MADEIRA",
+      "clue": "Fortified island wine that is deliberately heated"
+    },
+    {
+      "number": 3,
+      "direction": "down",
+      "row": 1,
+      "col": 11,
+      "answer": "CHIANTI",
+      "clue": "Tuscan red built on Sangiovese"
+    },
+    {
+      "number": 4,
+      "direction": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "RIESLING",
+      "clue": "Aromatic white, a German favorite"
+    },
+    {
+      "number": 5,
+      "direction": "across",
+      "row": 4,
+      "col": 0,
+      "answer": "MALBEC",
+      "clue": "Argentina's signature red"
+    },
+    {
+      "number": 6,
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "CHARDONNAY",
+      "clue": "White grape of Chablis, often aged in oak"
+    },
+    {
+      "number": 7,
+      "direction": "across",
+      "row": 6,
+      "col": 0,
+      "answer": "CHAMPAGNE",
+      "clue": "Sparkling wine from one French region"
+    },
+    {
+      "number": 7,
+      "direction": "down",
+      "row": 6,
+      "col": 0,
+      "answer": "CAVA",
+      "clue": "Spanish traditional-method sparkler"
+    },
+    {
+      "number": 8,
+      "direction": "down",
+      "row": 8,
+      "col": 7,
+      "answer": "MERLOT",
+      "clue": "Soft, plummy red of Bordeaux's Right Bank"
+    },
+    {
+      "number": 9,
+      "direction": "down",
+      "row": 8,
+      "col": 10,
+      "answer": "PORT",
+      "clue": "Sweet fortified wine from the Douro"
+    },
+    {
+      "number": 10,
+      "direction": "down",
+      "row": 8,
+      "col": 13,
+      "answer": "SHERRY",
+      "clue": "Fortified wine from Jerez, Spain"
+    },
+    {
+      "number": 11,
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "PROSECCO",
+      "clue": "Italian bubbly made mostly from Glera"
+    },
+    {
+      "number": 12,
+      "direction": "across",
+      "row": 10,
+      "col": 10,
+      "answer": "ROSE",
+      "clue": "Pink wine"
+    },
+    {
+      "number": 13,
+      "direction": "across",
+      "row": 12,
+      "col": 1,
+      "answer": "MOSCATO",
+      "clue": "Sweet, lightly fizzy Italian white"
+    }
+  ]
+}
