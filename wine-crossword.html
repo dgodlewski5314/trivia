@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wine lover’s crossword</title><meta name="claude:search" content="A crossword puzzle about vineyards, winemaking and tasting. Type answers into the grid, check them, or print it."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{--bg:#f6f7f2;--ink:#3b0d24;--cell:#fff;--ac:#8c1c4a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d0d16;--ink:#f3e6ec;--cell:#33192a;--ac:#f08db5}}:root[data-theme=dark]{--bg:#1d0d16;--ink:#f3e6ec;--cell:#33192a;--ac:#f08db5}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif;max-width:640px;margin:auto;padding:16px}
+#g{display:grid;gap:1px}.c{position:relative;background:var(--cell);outline:1px solid var(--ac);aspect-ratio:1}
+.c input{width:100%;height:100%;border:0;padding:0;background:none;color:inherit;text-align:center;font:bold min(4vw,20px) Georgia;text-transform:uppercase}
+.c b{position:absolute;left:1px;top:0;font-size:9px;line-height:1.2}.bad input{background:var(--ac);color:var(--bg)}
+button{font:inherit;padding:6px 14px;margin:14px 8px 0 0;border:1px solid var(--ac);background:none;color:var(--ink);border-radius:4px}
+@media print{:root{--bg:#fff;--ink:#000;--cell:#fff;--ac:#000}button{display:none}}body{max-width:1040px}#wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+#left{flex:1 1 340px;max-width:600px;min-width:0}#l{flex:1 1 280px}#l p{margin:2px 0;padding:6px;cursor:pointer;border-radius:4px}
+#l p.on,.c.hi{background:color-mix(in srgb,var(--ac) 25%,var(--cell))}.c input:focus{outline:3px solid var(--ac);outline-offset:-3px}
+#now{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);padding:6px 0;min-height:3em;z-index:2;font-weight:bold}
+@media(min-width:800px){#l{max-height:85vh;overflow:auto}}
+</style>
+<h1>Vine to glass: a wine crossword</h1><div id=wrap><div id=left><div id=now>Tap a square or a clue to start.</div><div id=g></div><button id=k>Check answers</button><button id=s>Reveal all</button></div><div id=l></div></div>
+<script>const E=[[1, "D", 0, 6, "YEAST", "It turns grape sugar into alcohol"], [2, "A", 1, 2, "BARREL", "Oak container for aging"], [3, "A", 2, 8, "LEGS", "Streaks that run down the inside of a glass"], [4, "D", 2, 11, "SWIRL", "Do this to your glass before sniffing"], [5, "A", 4, 0, "HARVEST", "Grape-picking season"], [6, "D", 4, 5, "SOMMELIER", "Restaurant wine expert"], [7, "D", 5, 9, "DECANTER", "Glass vessel that lets a wine breathe"], [8, "A", 6, 0, "MAGNUM", "Bottle holding 1.5 liters"], [9, "A", 6, 8, "CELLAR", "Cool place to store bottles"], [10, "A", 8, 0, "BOUQUET", "Aromas that develop with age"], [11, "D", 8, 13, "TERROIR", "French term for a wine's sense of place"], [12, "A", 9, 7, "VINTAGE", "Year the grapes were harvested"], [13, "A", 10, 1, "TANNIN", "Source of a red wine's drying grip"], [14, "A", 12, 3, "CORKSCREW", "Tool for opening a bottle"], [15, "A", 14, 7, "VINEYARD", "Where the grapes grow"]],H=15,W=15,m={};const g=document.getElementById("g");g.style.gridTemplateColumns=`repeat(${W},1fr)`;
+E.forEach(([n,d,r,c,w])=>[...w].forEach((ch,i)=>{const k=(r+(d=="D"?i:0))+","+(c+(d=="A"?i:0));m[k]=m[k]||{ch};if(!i)m[k].n=n}));
+for(let r=0;r<H;r++)for(let c=0;c<W;c++){const x=m[r+","+c],e=document.createElement("div");if(x){e.className="c";e.innerHTML=(x.n?`<b>${x.n}</b>`:"")+`<input maxlength=1 aria-label="row ${r+1} column ${c+1}">`;x.i=e.querySelector("input");x.i.oninput=()=>e.classList.remove("bad")}g.append(e)}
+for(const [d,t] of [["A","Across"],["D","Down"]])l.innerHTML+=`<h2>${t}</h2>`+E.filter(e=>e[1]==d).map(e=>`<p>${e[0]}. ${e[5]} (${e[4].length})</p>`).join("");
+k.onclick=()=>Object.values(m).forEach(x=>x.i.parentNode.classList.toggle("bad",!!x.i.value&&x.i.value.toUpperCase()!=x.ch));
+s.onclick=()=>Object.values(m).forEach(x=>{x.i.value=x.ch;x.i.parentNode.classList.remove("bad")});
+let cur=0;const cells=e=>[...e[4]].map((_,i)=>m[(e[2]+(e[1]=="D"?i:0))+","+(e[3]+(e[1]=="A"?i:0))]);
+const ps=[...l.querySelectorAll("p")],ord=E.filter(e=>e[1]=="A").concat(E.filter(e=>e[1]=="D"));
+function pick(j){cur=j;const e=ord[j];Object.values(m).forEach(x=>x.i.parentNode.classList.remove("hi"));cells(e).forEach(x=>x.i.parentNode.classList.add("hi"));ps.forEach((p,i)=>p.classList.toggle("on",i==j));now.textContent=e[0]+" "+(e[1]=="A"?"Across":"Down")+": "+e[5]+" ("+e[4].length+")"}
+const go=x=>{x.i.focus();x.i.select()};
+const has=x=>ord.map((e,j)=>cells(e).includes(x)?j:-1).filter(j=>j>=0);
+ps.forEach((p,j)=>p.onclick=()=>{pick(j);const c=cells(ord[j]);go(c.find(x=>!x.i.value)||c[0])});
+Object.entries(m).forEach(([k,x])=>{const i=x.i,[r,c]=k.split(",").map(Number);i.removeAttribute("maxlength");i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","characters");
+i.onfocus=()=>{const h=has(x);if(!h.includes(cur))pick(h[0]);i.select()};
+let was=false;i.onpointerdown=()=>was=document.activeElement===i;
+i.onclick=()=>{const h=has(x);if(was&&h.length>1)pick(h.find(j=>j!=cur));i.select()};
+i.oninput=()=>{i.value=i.value.replace(/[^a-z]/gi,"").slice(-1).toUpperCase();i.parentNode.classList.remove("bad");const w=cells(ord[cur]),n=w[w.indexOf(x)+1];if(i.value&&n)go(n)};
+i.onkeydown=ev=>{const a={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[ev.key];
+if(a){ev.preventDefault();for(let y=r+a[0],z=c+a[1];y>=0&&z>=0&&y<H&&z<W;y+=a[0],z+=a[1])if(m[y+","+z]){go(m[y+","+z]);break}}
+else if(ev.key=="Backspace"&&!i.value){ev.preventDefault();const w=cells(ord[cur]),q=w[w.indexOf(x)-1];if(q){q.i.value="";q.i.parentNode.classList.remove("bad");go(q)}}
+else if(ev.key=="Tab"||ev.key=="Enter"){ev.preventDefault();pick((cur+(ev.shiftKey?ord.length-1:1))%ord.length);go(cells(ord[cur])[0])}}});
+</script>
